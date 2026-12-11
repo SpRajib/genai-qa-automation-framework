@@ -1,0 +1,157 @@
+{
+  "endpoint": "POST /users (name, username, email, age)",
+  "generated_by": "ai_generator (deterministic fallback)",
+  "positive_cases": [
+    {
+      "case_id": "pos_standard_user",
+      "description": "Valid standard user payload with all required fields",
+      "payload": {
+        "name": "Ada Lovelace",
+        "username": "adalovelace",
+        "email": "ada.lovelace@example.com",
+        "age": 36
+      },
+      "expected_status": 201
+    },
+    {
+      "case_id": "pos_unicode_name",
+      "description": "Valid user with international Unicode characters in name",
+      "payload": {
+        "name": "Jos\u00e9 Garc\u00eda-M\u00e1rquez",
+        "username": "jgarcia",
+        "email": "jose.garcia@example.org",
+        "age": 28
+      },
+      "expected_status": 201
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "neg_missing_email",
+      "description": "Payload missing email field",
+      "payload": {
+        "name": "Missing Email User",
+        "username": "noemail",
+        "age": 25
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "neg_invalid_age_type",
+      "description": "Payload with string instead of integer for age",
+      "payload": {
+        "name": "Type Mismatch",
+        "username": "typemismatch",
+        "email": "type@example.com",
+        "age": "twenty-five"
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    }
+  ],
+  "boundary_cases": [
+    {
+      "case_id": "bnd_empty_name",
+      "description": "Empty string for name",
+      "payload": {
+        "name": "",
+        "username": "emptyname",
+        "email": "empty@example.com",
+        "age": 20
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "bnd_age_zero",
+      "description": "Minimum boundary age = 0",
+      "payload": {
+        "name": "Zero Age",
+        "username": "agezero",
+        "email": "zero@example.com",
+        "age": 0
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "bnd_age_negative",
+      "description": "Negative boundary age = -1",
+      "payload": {
+        "name": "Negative Age",
+        "username": "ageneg",
+        "email": "neg@example.com",
+        "age": -1
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "bnd_age_overflow",
+      "description": "Upper boundary age = 150",
+      "payload": {
+        "name": "Overflow Age",
+        "username": "age150",
+        "email": "age150@example.com",
+        "age": 150
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "bnd_long_name_256",
+      "description": "256-character max-length boundary string for name",
+      "payload": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "username": "longname256",
+        "email": "long256@example.com",
+        "age": 30
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    },
+    {
+      "case_id": "bnd_special_chars",
+      "description": "Special characters and SQL-like metacharacters in name",
+      "payload": {
+        "name": "O'Reilly <script>alert(1)</script> --;",
+        "username": "specialchars",
+        "email": "special+tag@example.com",
+        "age": 42
+      },
+      "expected_status_strict_api": 400,
+      "expected_status_mock_api": 201
+    }
+  ],
+  "ui_login_cases": [
+    {
+      "case_id": "ui_pos_standard_user",
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "should_succeed": true,
+      "expected_error": ""
+    },
+    {
+      "case_id": "ui_neg_locked_out_user",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "should_succeed": false,
+      "expected_error": "Sorry, this user has been locked out."
+    },
+    {
+      "case_id": "ui_neg_wrong_password",
+      "username": "standard_user",
+      "password": "wrong_password_123",
+      "should_succeed": false,
+      "expected_error": "Username and password do not match"
+    },
+    {
+      "case_id": "ui_bnd_empty_credentials",
+      "username": "",
+      "password": "",
+      "should_succeed": false,
+      "expected_error": "Username is required"
+    }
+  ]
+}

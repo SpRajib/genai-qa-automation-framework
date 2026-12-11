@@ -1,0 +1,26 @@
+api:
+  base_url: "https://jsonplaceholder.typicode.com"
+  timeout_seconds: 10
+  max_response_time_ms: 3000
+  headers:
+    Content-Type: "application/json"
+    Accept: "application/json"
+
+ui:
+  base_url: "https://www.saucedemo.com"
+  browser: "chrome"
+  headless: true
+  implicit_wait_seconds: 5
+  explicit_wait_seconds: 10
+  window_size: "1920,1080"
+
+ai:
+  provider: "gemini"  # Supported: "gemini", "openai", "mock"
+  model_gemini: "gemini-2.5-flash"
+  model_openai: "gpt-4o-mini"
+  temperature: 0.2
+  output_file: "test_data/generated_data.json"
+
+reporting:
+  reports_dir: "reports"
+  screenshots_on_failure: true

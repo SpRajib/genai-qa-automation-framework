@@ -1,0 +1,25 @@
+{
+  "id": "e1b8b9e0-5c73-4f1c-9f2b-2a4e8c1f0002",
+  "name": "GenAI QA Local Environment",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "userId",
+      "value": "1",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "maxResponseTimeMs",
+      "value": "3000",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
